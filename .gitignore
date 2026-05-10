@@ -36,6 +36,16 @@ yarn-error.log*
 # vercel
 .vercel
 
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.so
+.venv/
+venv/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+

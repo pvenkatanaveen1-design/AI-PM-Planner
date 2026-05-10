@@ -1,0 +1,52 @@
+{
+  "title": "Product Launch Workflow",
+  "subtitle": "Executive-ready process map with approvals, feedback loops, and milestones",
+  "direction": "LR",
+  "theme": "executive",
+  "phases": [
+    { "id": "discovery", "label": "Discovery" },
+    { "id": "definition", "label": "Definition" },
+    { "id": "delivery", "label": "Delivery" },
+    { "id": "launch", "label": "Launch" }
+  ],
+  "nodes": [
+    { "id": "start", "label": "Submit Business Request", "kind": "start", "phase": "discovery" },
+    { "id": "market", "label": "Discovery & Market Analysis", "kind": "process", "phase": "discovery" },
+    { "id": "regulatory", "label": "Regulatory & Compliance Assessment", "kind": "approval", "phase": "discovery" },
+    { "id": "vision", "label": "Product Vision & Strategy", "kind": "process", "phase": "definition" },
+    { "id": "requirements", "label": "Detailed Business Requirements Definition", "kind": "process", "phase": "definition" },
+    { "id": "technical", "label": "Technical Architecture Design", "kind": "api", "phase": "definition" },
+    { "id": "security", "label": "Risk, Fraud & Security Strategy", "kind": "approval", "phase": "definition" },
+    { "id": "ux", "label": "User Experience & Interface Design", "kind": "process", "phase": "definition" },
+    { "id": "pdr", "label": "Final PDR & Roadmap Approval", "kind": "approval", "phase": "delivery" },
+    { "id": "vendor", "label": "Vendor & Integration Planning", "kind": "process", "phase": "delivery" },
+    { "id": "api", "label": "Development & API Implementation", "kind": "api", "phase": "delivery" },
+    { "id": "qa", "label": "Testing, QA & Certification", "kind": "process", "phase": "delivery" },
+    { "id": "pilot", "label": "Regulatory Final Approvals & Pilot", "kind": "approval", "phase": "launch" },
+    { "id": "gtm", "label": "Go-to-Market Strategy & Launch Planning", "kind": "process", "phase": "launch" },
+    { "id": "launch", "label": "Product Launch & Post-Launch Monitoring", "kind": "end", "phase": "launch" }
+  ],
+  "edges": [
+    { "source": "start", "target": "market" },
+    { "source": "market", "target": "regulatory", "label": "intake complete" },
+    { "source": "regulatory", "target": "vision", "label": "approved" },
+    { "source": "vision", "target": "requirements" },
+    { "source": "requirements", "target": "technical" },
+    { "source": "requirements", "target": "ux", "label": "parallel UX", "kind": "optional", "constraint": false },
+    { "source": "technical", "target": "security" },
+    { "source": "ux", "target": "security", "label": "UX inputs", "kind": "optional" },
+    { "source": "security", "target": "pdr" },
+    { "source": "pdr", "target": "vendor" },
+    { "source": "vendor", "target": "api" },
+    { "source": "api", "target": "qa" },
+    { "source": "qa", "target": "pilot" },
+    { "source": "pilot", "target": "gtm" },
+    { "source": "gtm", "target": "launch" },
+    { "source": "pilot", "target": "requirements", "label": "rework", "kind": "feedback", "constraint": false }
+  ],
+  "legend": [
+    { "label": "Rounded box", "kind": "process", "description": "Standard process activity" },
+    { "label": "Diamond", "kind": "approval", "description": "Approval / decision gate" },
+    { "label": "Dashed arrow", "kind": "feedback", "description": "Feedback loop or optional dependency" }
+  ]
+}

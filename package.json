@@ -9,12 +9,27 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@xmldom/xmldom": "^0.8.10",
+    "base64-js": "^1.5.1",
+    "dayjs": "^1.11.20",
+    "docx": "^9.6.1",
+    "file-saver": "^2.0.5",
+    "framer-motion": "^12.38.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.7",
+    "jszip": "^3.10.1",
+    "lucide-react": "^1.14.0",
+    "mammoth": "^1.9.0",
     "next": "16.2.5",
+    "pdfjs-dist": "^5.3.31",
+    "pptxgenjs": "^4.0.1",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "zustand": "^5.0.13"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/file-saver": "^2.0.7",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

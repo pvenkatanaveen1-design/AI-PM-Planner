@@ -1,0 +1,52 @@
+digraph workflow {
+	bgcolor="#FFFFFF" compound=true concentrate=false fontname="Inter, Arial, Helvetica, sans-serif" labeljust=l margin=0.10 newrank=true nodesep=0.60 outputorder=edgesfirst overlap=false pad=0.35 rankdir=LR ranksep=0.95 splines=ortho
+	node [color="#087F6F" fixedsize=false fontcolor="#12343B" fontname="Inter, Arial, Helvetica, sans-serif" fontsize=11 height=0.55 margin="0.12,0.08" penwidth=1.4 shape=rect style="rounded,filled" width=1.45]
+	edge [arrowsize=0.75 color="#005C50" fontcolor="#5D6D73" fontname="Inter, Arial, Helvetica, sans-serif" fontsize=9 penwidth=1.7]
+	label=<
+<FONT POINT-SIZE="22"><B>Product Launch Workflow</B></FONT><BR/><FONT POINT-SIZE="12" COLOR="#5D6D73">Executive-ready process map with approvals, feedback loops, and milestones</FONT>
+> labelloc=t
+	subgraph cluster_discovery {
+		color="#B8D3D0" fillcolor="#F8FBFC" fontcolor="#5D6D73" fontname="Inter, Arial, Helvetica, sans-serif" fontsize=12 label=Discovery margin=12 penwidth=1.0 style="rounded,filled"
+		start [label=<Submit Business<BR/>Request> fillcolor="#E8FFF1" height=0.56 shape=oval width=1.55]
+		market [label=<Discovery &amp; Market<BR/>Analysis> fillcolor="#ECFDF8" height=0.56 shape=rect width=1.55]
+		regulatory [label=<Regulatory &amp;<BR/>Compliance Assessment> fillcolor="#F3F8FF" height=0.95 shape=diamond width=1.45]
+	}
+	subgraph cluster_definition {
+		color="#B8D3D0" fillcolor="#F8FBFC" fontcolor="#5D6D73" fontname="Inter, Arial, Helvetica, sans-serif" fontsize=12 label=Definition margin=12 penwidth=1.0 style="rounded,filled"
+		vision [label=<Product Vision &amp;<BR/>Strategy> fillcolor="#ECFDF8" height=0.56 shape=rect width=1.55]
+		requirements [label=<Detailed Business<BR/>Requirements<BR/>Definition> fillcolor="#ECFDF8" height=0.56 shape=rect width=1.55]
+		technical [label=<Technical Architecture<BR/>Design> fillcolor="#EEF4FF" height=0.56 shape=component width=1.55]
+		security [label=<Risk, Fraud &amp; Security<BR/>Strategy> fillcolor="#F3F8FF" height=0.95 shape=diamond width=1.45]
+		ux [label=<User Experience &amp;<BR/>Interface Design> fillcolor="#ECFDF8" height=0.56 shape=rect width=1.55]
+	}
+	subgraph cluster_delivery {
+		color="#B8D3D0" fillcolor="#F8FBFC" fontcolor="#5D6D73" fontname="Inter, Arial, Helvetica, sans-serif" fontsize=12 label=Delivery margin=12 penwidth=1.0 style="rounded,filled"
+		pdr [label=<Final PDR &amp; Roadmap<BR/>Approval> fillcolor="#F3F8FF" height=0.95 shape=diamond width=1.45]
+		vendor [label=<Vendor &amp; Integration<BR/>Planning> fillcolor="#ECFDF8" height=0.56 shape=rect width=1.55]
+		api [label=<Development &amp; API<BR/>Implementation> fillcolor="#EEF4FF" height=0.56 shape=component width=1.55]
+		qa [label=<Testing, QA &amp;<BR/>Certification> fillcolor="#ECFDF8" height=0.56 shape=rect width=1.55]
+	}
+	subgraph cluster_launch {
+		color="#B8D3D0" fillcolor="#F8FBFC" fontcolor="#5D6D73" fontname="Inter, Arial, Helvetica, sans-serif" fontsize=12 label=Launch margin=12 penwidth=1.0 style="rounded,filled"
+		pilot [label=<Regulatory Final<BR/>Approvals &amp; Pilot> fillcolor="#F3F8FF" height=0.95 shape=diamond width=1.45]
+		gtm [label=<Go-to-Market Strategy<BR/>&amp; Launch Planning> fillcolor="#ECFDF8" height=0.56 shape=rect width=1.55]
+		launch [label=<Product Launch &amp; Post-<BR/>Launch Monitoring> fillcolor="#F0FAFF" height=0.56 shape=oval width=1.55]
+	}
+	start -> market [label="" constraint=true minlen=1 weight=2]
+	market -> regulatory [label="intake complete" constraint=true minlen=1 weight=2]
+	regulatory -> vision [label=approved constraint=true minlen=1 weight=2]
+	vision -> requirements [label="" constraint=true minlen=1 weight=2]
+	requirements -> technical [label="" constraint=true minlen=1 weight=2]
+	requirements -> ux [label="parallel UX" color="#5F8EA3" constraint=false minlen=1 penwidth=1.3 style=dashed weight=2]
+	technical -> security [label="" constraint=true minlen=1 weight=2]
+	ux -> security [label="UX inputs" color="#5F8EA3" constraint=true minlen=1 penwidth=1.3 style=dashed weight=2]
+	security -> pdr [label="" constraint=true minlen=1 weight=2]
+	pdr -> vendor [label="" constraint=true minlen=1 weight=2]
+	vendor -> api [label="" constraint=true minlen=1 weight=2]
+	api -> qa [label="" constraint=true minlen=1 weight=2]
+	qa -> pilot [label="" constraint=true minlen=1 weight=2]
+	pilot -> gtm [label="" constraint=true minlen=1 weight=2]
+	gtm -> launch [label="" constraint=true minlen=1 weight=2]
+	pilot -> requirements [label=rework color="#A05A2C" constraint=false minlen=1 penwidth=1.3 style=dashed weight=1]
+	__legend [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="4"><TR><TD ALIGN="LEFT" COLSPAN="2"><B>Legend</B></TD></TR><TR><TD ALIGN="LEFT"><B>Rounded box</B></TD><TD ALIGN="LEFT">Standard process activity</TD></TR><TR><TD ALIGN="LEFT"><B>Diamond</B></TD><TD ALIGN="LEFT">Approval / decision gate</TD></TR><TR><TD ALIGN="LEFT"><B>Dashed arrow</B></TD><TD ALIGN="LEFT">Feedback loop or optional dependency</TD></TR></TABLE>> fontcolor="#5D6D73" fontname="Inter, Arial, Helvetica, sans-serif" shape=plain]
+}
